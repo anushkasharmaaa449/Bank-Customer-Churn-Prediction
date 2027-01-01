@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bank Customer Churn Prediction</title>
+  <style>
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #e8eef0; color: #14282f; }
+    header { background: #0f4c5c; color: #fff; padding: 28px 16px; text-align: center; }
+    header h1 { margin: 0 0 6px; font-size: 1.7rem; }
+    header p { margin: 0; }
+    main { max-width: 640px; margin: 24px auto; padding: 0 16px; }
+    form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;
+           background: #fff; padding: 24px; border-radius: 6px; }
+    label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+    input, select { padding: 10px; font: inherit; border: 1px solid #9fb3ba; border-radius: 4px; }
+    button { grid-column: 1 / -1; padding: 12px; font: inherit; font-weight: 600; color: #fff;
+             background: #0f4c5c; border: 0; border-radius: 4px; cursor: pointer; }
+    .result { margin-bottom: 16px; padding: 18px; border-left: 8px solid; background: #fff; font-size: 1.15rem; }
+    .leave { border-color: #b3261e; }
+    .stay { border-color: #1b7f4b; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bank Customer Churn Prediction</h1>
+    <p>Enter a customer's details to see whether they may leave the bank.</p>
+  </header>
+  <main>
+    {% if risk is not none %}
+      <div class="result {{ 'leave' if risk >= 50 else 'stay' }}">
+        <strong>{{ 'Likely to leave' if risk >= 50 else 'Likely to stay' }}</strong><br>
+        Churn risk score: {{ risk }}%
+      </div>
+    {% endif %}
+
+    <form method="post">
+      <label>Credit score
+        <input type="number" name="credit_score" min="300" max="900" value="{{ form.get('credit_score', 650) }}" required></label>
+      <label>Country
+        <select name="country">
+          {% for c in ['France', 'Germany', 'Spain'] %}<option {{ 'selected' if form.get('country') == c }}>{{ c }}</option>{% endfor %}
+        </select></label>
+      <label>Gender
+        <select name="gender">
+          {% for g in ['Female', 'Male'] %}<option {{ 'selected' if form.get('gender') == g }}>{{ g }}</option>{% endfor %}
+        </select></label>
+      <label>Age
+        <input type="number" name="age" min="18" max="92" value="{{ form.get('age', 40) }}" required></label>
+      <label>Years with the bank
+        <input type="number" name="tenure" min="0" max="10" value="{{ form.get('tenure', 5) }}" required></label>
+      <label>Account balance
+        <input type="number" name="balance" min="0" step="0.01" value="{{ form.get('balance', 50000) }}" required></label>
+      <label>Number of products
+        <select name="products">
+          {% for n in ['1', '2', '3', '4'] %}<option {{ 'selected' if form.get('products') == n }}>{{ n }}</option>{% endfor %}
+        </select></label>
+      <label>Estimated salary
+        <input type="number" name="salary" min="0" step="0.01" value="{{ form.get('salary', 100000) }}" required></label>
+      <label>Has a credit card?
+        <select name="has_card">
+          <option value="1">Yes</option>
+          <option value="0" {{ 'selected' if form.get('has_card') == '0' }}>No</option>
+        </select></label>
+      <label>Active member?
+        <select name="active">
+          <option value="1">Yes</option>
+          <option value="0" {{ 'selected' if form.get('active') == '0' }}>No</option>
+        </select></label>
+      <button type="submit">Predict churn</button>
+    </form>
+  </main>
+</body>
+</html>
