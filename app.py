@@ -33,6 +33,7 @@ model, columns = train_model()
 @app.route("/", methods=["GET", "POST"])
 def home():
     risk = None
+    chart = None
     form = request.form
 
     if request.method == "POST":
@@ -50,8 +51,13 @@ def home():
             "Gender_Male": int(form["gender"] == "Male"),
         }])[columns]
         risk = round(model.predict_proba(customer)[0, 1] * 100)
+        ages = [20, 30, 40, 50, 60, 70]
+        rows = pd.concat([customer] * len(ages), ignore_index=True)
+        rows["Age"] = ages
+        scores = model.predict_proba(rows)[:, 1] * 100
+        chart = [(a, round(s)) for a, s in zip(ages, scores)]
 
-    return render_template("index.html", risk=risk, form=form)
+    return render_template("index.html", risk=risk, form=form, chart=chart)
 
 
 if __name__ == "__main__":

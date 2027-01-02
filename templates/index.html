@@ -9,7 +9,7 @@
     header { background: #0f4c5c; color: #fff; padding: 28px 16px; text-align: center; }
     header h1 { margin: 0 0 6px; font-size: 1.7rem; }
     header p { margin: 0; }
-    main { max-width: 640px; margin: 24px auto; padding: 0 16px; }
+    main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
     form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;
            background: #fff; padding: 24px; border-radius: 6px; }
     label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
@@ -32,6 +32,19 @@
         <strong>{{ 'Likely to leave' if risk >= 50 else 'Likely to stay' }}</strong><br>
         Churn risk score: {{ risk }}%
       </div>
+    {% endif %}
+    {% if chart %}
+        <h3>Risk score at different ages</h3>
+        {% for age, score in chart %}
+            <div style="display:flex; align-items:center; gap:8px; margin:4px 0;">
+                <span style="width:60px;">Age {{ age }}</span>
+                <div style="flex:1; background:#fff;">
+                    <progress value="{{ score }}" max="100" style="flex:1; height:18px; accent-color:#0f4c5c;"></progress>
+                </div>
+                <span style="width:45px;">{{ score }}%</span>
+            </div>
+        {% endfor %}
+        <br>
     {% endif %}
 
     <form method="post">
@@ -69,6 +82,7 @@
         </select></label>
       <button type="submit">Predict churn</button>
     </form>
+    
   </main>
 </body>
 </html>
