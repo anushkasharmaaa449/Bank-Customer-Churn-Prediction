@@ -29,6 +29,7 @@
   <main>
     {% if risk is not none %}
       <div class="result {{ 'leave' if risk >= 50 else 'stay' }}">
+        <div>Customer ID: {{ form.get('customer_id') }} | Surname: {{ form.get('surname') }}</div>
         <strong>{{ 'Likely to leave' if risk >= 50 else 'Likely to stay' }}</strong><br>
         Churn risk score: {{ risk }}%
       </div>
@@ -48,6 +49,10 @@
     {% endif %}
 
     <form method="post">
+        <label>Customer ID
+            <input type="text" name="customer_id" value="{{ form.get('customer_id', '') }}" required></label>
+        <label>Surname
+            <input type="text" name="surname" value="{{ form.get('surname', '') }}" required></label>
       <label>Credit score
         <input type="number" name="credit_score" min="300" max="900" value="{{ form.get('credit_score', 650) }}" required></label>
       <label>Country
